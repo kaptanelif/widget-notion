@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Affirmation</title>
+    <style>
+      :root{
+        --ink: #3a0f24;
+
+        /* all pink, still readable */
+        --pink0: #fff5fb;
+        --pink1: #ffe0f0;
+        --pink2: #ffc1de;
+        --pink3: #ff9fcd;
+        --pink4: #ff7fbe;
+
+        --card: rgba(255, 250, 253, .70);
+        --stroke: rgba(58, 15, 36, .16);
+        --glow: rgba(255, 127, 190, .35);
+      }
+
+      html, body { height: 100%; }
+      body{
+        margin:0;
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        color: var(--ink);
+        display:grid;
+        place-items:center;
+        padding: 18px;
+        box-sizing:border-box;
+
+        /* PINK EVERYTHING background */
+        background:
+          radial-gradient(900px 520px at 15% 15%, var(--pink4), transparent 62%),
+          radial-gradient(900px 520px at 85% 18%, var(--pink3), transparent 62%),
+          radial-gradient(1100px 650px at 55% 92%, var(--pink2), transparent 62%),
+          radial-gradient(700px 520px at 88% 86%, var(--pink1), transparent 62%),
+          linear-gradient(135deg, var(--pink0), #ffffff);
+      }
+
+      .card{
+        width: min(920px, 100%);
+        background: var(--card);
+        border-radius: 28px;
+        padding: 24px 22px;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+
+        border: 1px solid var(--stroke);
+        box-shadow:
+          0 20px 55px rgba(58,15,36,.14),
+          0 0 0 10px rgba(255, 193, 222, .35),
+          0 0 50px var(--glow);
+      }
+
+      /* soft coquette lace border (still all pink) */
+      .card::before{
+        content:"";
+        position:absolute;
+        inset: 10px;
+        border-radius: 22px;
+        border: 1px dashed rgba(58,15,36,.20);
+        box-shadow:
+          inset 0 0 0 4px rgba(255,255,255,.55),
+          0 0 0 8px rgba(255, 193, 222, .22);
+        pointer-events:none;
+      }
+
+      /* tiny “pearl” dots in pink */
+      .card::after{
+        content:"";
+        position:absolute;
+        inset: 16px;
+        border-radius: 18px;
+        pointer-events:none;
+        background:
+          radial-gradient(circle, rgba(255, 127, 190, .28) 0 1.4px, transparent 1.6px) 0 0/18px 18px;
+        opacity: .9;
+        mask: linear-gradient(#000, #000);
+      }
+
+      .text{
+        position: relative;
+        font-size: clamp(18px, 2.7vw, 34px);
+        line-height: 1.22;
+        font-weight: 400; /* not bold */
+        letter-spacing: 0;
+        text-transform: none;
+        text-wrap: pretty;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="text" id="text">loading…</div>
+    </div>
+
+    <script>
+      const affirmationsRaw = `I feel the love of those who are not physically around me.<br>
+I take pleasure in my own solitude.<br>
+I am too big a gift to this world to feel self-pity.<br>
+I love and approve of myself.<br>
+I focus on breathing and grounding myself.<br>
+Following my intuition and my heart keeps me safe and sound.<br>
+I make the right choices every time.<br>
+I draw from my inner strength and light.<br>
+I trust myself.<br>
+I am a unique child of this world.<br>
+I have as much brightness to offer the world as the next person.<br>
+I matter and what I have to offer this world also matters.<br>
+I may be one in 7 billion but I am also one in 7 billion.<br>
+I trust my inner wisdom and intuition.<br>
+I breathe in calmness and breathe out nervousness.<br>
+This situation works out for my highest good.<br>
+Wonderful things unfold before me.<br>
+I forgive myself for all the mistakes I have made.<br>
+I let go of my anger so I can see clearly.<br>
+I accept responsibility if my anger has hurt anyone.<br>
+I replace my anger with understanding and compassion.<br>
+I offer an apology to those affected by my anger.<br>
+I may not understand the good in this situation but it is there.<br>
+I muster up more hope and courage from deep inside me.<br>
+I choose to find hopeful and optimistic ways to look at this.<br>
+I kindly ask for help and guidance if I cannot see a better way.<br>
+I refuse to give up because I haven’t tried all possible ways.<br>
+I know my wisdom guides me to the right decision.<br>
+I trust myself to make the best decision for me.<br>
+I receive all feedback with kindness but make the final call myself.<br>
+I listen lovingly to this inner conflict and reflect on it until I get to peace around it.<br>
+I love my family even if they do not understand me completely.<br>
+I show my family how much I love them in all the verbal and non-verbal ways I can.<br>
+There is a good reason I was paired with this perfect family.<br>
+I choose to see my family as a gift.<br>
+I am a better person from the hardship that I’ve gone through with my family.<br>
+I choose friends who approve of me and love me.<br>
+I surround myself with people who treat me well.<br>
+I take the time to show my friends that I care about them.<br>
+My friends do not judge me, nor do they influence what I do with my life.<br>
+I take great pleasure in my friends, even if we disagree or live different lives.<br>
+I am beautiful and smart and that’s how everyone sees me.<br>
+I take comfort in the fact that I can always leave this situation.<br>
+I never know what amazing incredible person I will meet next.<br>
+The company of strangers teaches me more about my own likes and dislikes.<br>
+I am doing work that I enjoy and find fulfilling.<br>
+I play a big role in my own career success.<br>
+I ask for and do meaningful, wonderful and rewarding work.<br>
+I engage in work that impacts this world positively.<br>
+I believe in my ability to change the world with the work that I do.<br>
+Peaceful sleep awaits me in dreamland.<br>
+I let go of all the false stories I make up in my head.<br>
+I release my mind of thought until the morning.<br>
+I embrace the peace and quiet of the night.<br>
+I sleep soundly and deeply and beautifully into this night.<br>
+This day brings me nothing but joy.<br>
+Today will be a gorgeous day to remember.<br>
+My thoughts are my reality so I think up a bright new day.<br>
+I fill my day with hope and face it with joy.<br>
+I choose to fully participate in my day.<br>
+I let go of worries that drain my energy.<br>
+I make smart, calculated plans for my future.<br>
+I am a money magnet and attract wealth and abundance.<br>
+I am in complete charge of planning for my future.<br>
+I trust in my own ability to provide well for my family.<br>
+I follow my dreams no matter what.<br>
+I am safe and sound. All is well.<br>
+Everything works out for my highest good.`;
+
+      const affirmations = affirmationsRaw
+        .split(/<br\s*\/?>/i)
+        .map(s => s.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+
+      function pickRandom() {
+        const idx = Math.floor(Math.random() * affirmations.length);
+        document.getElementById("text").textContent = affirmations[idx] || "";
+      }
+
+      pickRandom();
+
+      // refresh when coming back to the tab (no buttons, no labels)
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) pickRandom();
+      });
+    </script>
+  </body>
+</html>
